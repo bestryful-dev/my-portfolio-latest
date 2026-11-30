@@ -3,7 +3,6 @@ import {
   Briefcase,
   Check,
   Copy,
-  GithubLogo,
   Globe,
   GraduationCap,
   MapPin,
@@ -108,15 +107,7 @@ export default function About() {
               <span>Bestryful Soft</span>
             </a>
 
-            <a
-              href={PROFILE.links.github}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-black/15 bg-white/80 px-4 text-xs font-medium text-[#111215] transition-colors hover:border-[#3B82F6] dark:border-white/15 dark:bg-white/5 dark:text-[#F4F4F6]"
-            >
-              <GithubLogo size={15} className="text-[#3B82F6]" />
-              <span>GitHub</span>
-            </a>
+            
           </div>
         </div>
 

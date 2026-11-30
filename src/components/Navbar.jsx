@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Globe, List, Moon, Sun, X } from "@phosphor-icons/react";
 import { useLanguage } from "../context/LanguageContext";
@@ -16,9 +16,38 @@ export default function Navbar() {
   const { lang, toggleLanguage, t } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   const [open, setOpen] = useState(false);
+  const [inShowcase, setInShowcase] = useState(false);
+
+  useEffect(() => {
+    const checkShowcase = () => {
+      const showcase = document.getElementById("showcase");
+      if (!showcase) return;
+      const rect = showcase.getBoundingClientRect();
+      const active =
+        rect.top <= window.innerHeight * 0.25 &&
+        rect.bottom >= window.innerHeight * 0.85;
+      setInShowcase((prev) => (prev === active ? prev : active));
+      if (active) setOpen(false);
+    };
+
+    checkShowcase();
+    window.addEventListener("scroll", checkShowcase, { passive: true });
+    window.addEventListener("resize", checkShowcase);
+    return () => {
+      window.removeEventListener("scroll", checkShowcase);
+      window.removeEventListener("resize", checkShowcase);
+    };
+  }, []);
 
   return (
-    <header className="sticky top-3 z-40 mx-auto max-w-5xl px-3 sm:top-5 sm:px-6">
+    <header
+      aria-hidden={inShowcase}
+      className={`sticky top-3 z-40 mx-auto max-w-5xl px-3 transition-all duration-500 ease-out sm:top-5 sm:px-6 ${
+        inShowcase
+          ? "pointer-events-none -translate-y-4 opacity-0"
+          : "translate-y-0 opacity-100"
+      }`}
+    >
       <div className="flex items-center justify-between rounded-full border border-black/10 bg-white/80 px-2.5 py-1.5 shadow-lg shadow-black/5 backdrop-blur-xl dark:border-white/10 dark:bg-[#0F1014]/80 dark:shadow-black/40">
         {/* Custom Bestryful Soft Emblem */}
         <a

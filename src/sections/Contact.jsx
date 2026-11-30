@@ -7,7 +7,6 @@ import {
   Check,
   Copy,
   EnvelopeSimple,
-  GithubLogo,
   Globe,
   MapPin,
   PaperPlaneTilt,
@@ -315,16 +314,7 @@ export default function Contact() {
                           <span>Bestryful Soft</span>
                           <ArrowUpRight size={12} />
                         </a>
-                        <a
-                          href={PROFILE.links.github}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-black/10 px-3.5 text-[#111215] hover:border-[#3B82F6] dark:border-white/10 dark:text-white"
-                        >
-                          <GithubLogo size={14} className="text-[#3B82F6]" />
-                          <span>GitHub</span>
-                          <ArrowUpRight size={12} />
-                        </a>
+                        
                       </div>
                     </div>
                   </div>

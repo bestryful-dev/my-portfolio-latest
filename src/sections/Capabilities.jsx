@@ -29,7 +29,7 @@ export default function Capabilities({ onSelectProject }) {
     >
       {/* Structural Chapter Divider */}
       <div className="mb-10 flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.2em] text-[#525660] dark:text-[#9499A6]">
-        <span>03</span>
+        <span>06</span>
         <span className="h-px flex-1 bg-black/10 dark:bg-white/10" />
         <span className="h-2 w-2 rounded-full bg-[#3B82F6]" />
         <span>{t({ en: "Expertise & Capabilities", ar: "الخبرات والخدمات" })}</span>

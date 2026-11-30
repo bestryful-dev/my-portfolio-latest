@@ -10,6 +10,7 @@ import TechModal from "./components/TechModal";
 import Hero from "./sections/Hero";
 import Works from "./sections/Works";
 import Capabilities from "./sections/Capabilities";
+import ScrollShowcase from "./sections/ScrollShowcase";
 import TechStack from "./sections/TechStack";
 import About from "./sections/About";
 import Contact from "./sections/Contact";
@@ -79,6 +80,7 @@ export default function App() {
             <Hero />
             <Works onSelectProject={setSelectedProject} />
             <Capabilities onSelectProject={setSelectedProject} />
+            <ScrollShowcase />
             <TechStack onSelectSkill={setSelectedSkill} />
             <About />
           </main>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, GithubLogo } from "@phosphor-icons/react";
+import { ArrowUpRight } from "@phosphor-icons/react";
 import { useLanguage } from "../context/LanguageContext";
 import { useTheme } from "../context/ThemeContext";
 import { PROFILE } from "../data/portfolioData";
@@ -105,17 +105,6 @@ export default function Hero() {
 
           {/* Micro link row */}
           <div className="mt-7 flex flex-wrap items-center gap-5 font-mono text-xs text-[#525660] dark:text-[#9499A6]">
-            <a
-              href={PROFILE.links.github}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-1 transition-colors hover:text-[#3B82F6]"
-            >
-              <GithubLogo size={15} />
-              <span>GitHub</span>
-              <ArrowUpRight size={13} />
-            </a>
-
             <a
               href={PROFILE.links.website}
               target="_blank"

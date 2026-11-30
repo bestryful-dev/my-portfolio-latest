@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, GithubLogo, X } from "@phosphor-icons/react";
+import { ArrowUpRight, X } from "@phosphor-icons/react";
 import { useLanguage } from "../context/LanguageContext";
 
 export default function ProjectModal({ project, onClose }) {
@@ -165,17 +165,7 @@ export default function ProjectModal({ project, onClose }) {
                 </a>
               )}
 
-              {project.links?.github && (
-                <a
-                  href={project.links.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-black/15 px-5 py-2 text-xs font-medium transition-colors hover:border-[#3B82F6] dark:border-white/15"
-                >
-                  <GithubLogo size={16} />
-                  <span>{t({ en: "GitHub Repository", ar: "مستودع GitHub" })}</span>
-                </a>
-              )}
+              
             </div>
           </motion.div>
         </motion.div>

@@ -86,7 +86,6 @@ export const PROFILE = {
   ],
   links: {
     website: "https://bestryfulsoft.vercel.app",
-    github: "https://github.com/bestryful-dev",
     email: "bestryful.dev@gmail.com",
   },
 };
@@ -158,7 +157,6 @@ export const PROJECTS = [
     stack: ["Next.js", "React", "Node.js", "SQL", "Web Engineering", "Web Design"],
     links: {
       live: "https://www.blackberry-store.abrdns.com/",
-      github: "https://github.com/bestryful-dev",
     },
   },
   {
@@ -188,7 +186,6 @@ export const PROJECTS = [
     stack: ["React", "Node.js", "MongoDB", "Socket.IO", "Software Design", "Web Engineering"],
     links: {
       live: "https://naba-social.onrender.com/",
-      github: "https://github.com/bestryful-dev",
     },
   },
   {
@@ -335,7 +332,6 @@ export const PROJECTS = [
     stack: ["React", "Next.js", "PHP", "Software Infrastructure", "Video Production"],
     links: {
       live: "https://bestryfulsoft.vercel.app",
-      github: "https://github.com/bestryful-dev",
     },
   },
   {
@@ -365,7 +361,6 @@ export const PROJECTS = [
     stack: ["React", "Web Engineering", "Software Design", "Web Design"],
     links: {
       live: "https://bestryful-soft.vercel.app",
-      github: "https://github.com/bestryful-dev",
     },
   },
 ];// src/data/portfolioData.js
