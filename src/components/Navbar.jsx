@@ -49,17 +49,17 @@ export default function Navbar() {
       }`}
     >
       <div className="flex items-center justify-between rounded-full border border-black/10 bg-white/80 px-2.5 py-1.5 shadow-lg shadow-black/5 backdrop-blur-xl dark:border-white/10 dark:bg-[#0F1014]/80 dark:shadow-black/40">
-        {/* Custom Bestryful Soft Emblem */}
+        {/* Bestryful Soft Real Logo */}
         <a
           href="#top"
           aria-label="Bestryful Soft Home"
           className="inline-flex min-h-[40px] items-center gap-2.5 ps-1.5 pe-2"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#111215] text-white dark:bg-white dark:text-[#070709]">
-            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
-              <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6Z" />
-            </svg>
-          </span>
+          <img
+            src="/bestryful-logo.png"
+            alt="Bestryful Soft"
+            className="h-8 w-8 rounded-full object-cover ring-1 ring-black/10 dark:ring-white/15"
+          />
           <span className="hidden text-xs font-semibold tracking-tight text-[#111215] sm:inline dark:text-[#F4F4F6]">
             Bestryful
           </span>

@@ -54,14 +54,14 @@ export default function App() {
   useEffect(() => {
     if (isModalOpen) {
       lenisRef.current?.stop();
-      document.body.style.overflow = "hidden";
+      document.body.style.overflowY = "hidden";
     } else {
       lenisRef.current?.start();
-      document.body.style.overflow = "";
+      document.body.style.overflowY = "";
     }
 
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflowY = "";
     };
   }, [isModalOpen]);
 

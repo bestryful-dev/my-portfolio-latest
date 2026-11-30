@@ -28,6 +28,7 @@ export default function ProjectModal({ project, onClose }) {
           role="dialog"
           aria-modal="true"
           aria-labelledby="project-modal-title"
+          data-lenis-prevent
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -35,12 +36,14 @@ export default function ProjectModal({ project, onClose }) {
           className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 p-0 backdrop-blur-md sm:items-center sm:p-6"
         >
           <motion.div
+            data-lenis-prevent
             initial={reduceMotion ? false : { opacity: 0, y: 24, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.98 }}
             transition={{ duration: 0.22 }}
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[90svh] w-full max-w-3xl overflow-y-auto rounded-t-3xl border border-black/10 bg-[#F4F3EF] p-5 text-[#111215] shadow-2xl sm:rounded-3xl sm:p-8 dark:border-white/10 dark:bg-[#0F1014] dark:text-[#F4F4F6]"
+            onWheel={(e) => e.stopPropagation()}
+            className="custom-scrollbar max-h-[90svh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-t-3xl border border-black/10 bg-[#F4F3EF] p-5 text-[#111215] shadow-2xl sm:rounded-3xl sm:p-8 dark:border-white/10 dark:bg-[#0F1014] dark:text-[#F4F4F6]"
           >
             {/* Header */}
             <div className="flex items-start justify-between gap-4 border-b border-black/10 pb-5 dark:border-white/10">

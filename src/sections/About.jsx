@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Briefcase,
   Check,
@@ -14,22 +14,66 @@ import { PROFILE } from "../data/portfolioData";
 import Lanyard from "../components/ui/Lanyard";
 import ScrollStack, { ScrollStackItem } from "../components/ui/ScrollStack";
 
-const BESTRYFUL_BACK_CARD = `data:image/svg+xml,${encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="720" viewBox="0 0 512 720">
-    <rect width="512" height="720" fill="#0B0D14"/>
-    <circle cx="256" cy="300" r="96" fill="none" stroke="#3B82F6" stroke-opacity="0.35" stroke-width="2"/>
-    <path d="M256 226L274 282L330 300L274 318L256 374L238 318L182 300L238 282Z" fill="#3B82F6"/>
-    <text x="256" y="455" text-anchor="middle" fill="#F4F4F6" font-family="system-ui, sans-serif" font-size="30" font-weight="700">BESTRYFUL SOFT</text>
-    <text x="256" y="492" text-anchor="middle" fill="#9499A6" font-family="monospace" font-size="14" letter-spacing="4">BUILD • INNOVATE • GROW</text>
-    <text x="256" y="620" text-anchor="middle" fill="#3B82F6" font-family="monospace" font-size="13">AMANAT AL ASIMAH · YEMEN</text>
-  </svg>`
-)}`;
-
 export default function About() {
   const { lang, t } = useLanguage();
   const { theme } = useTheme();
   const [copied, setCopied] = useState(false);
+  const [backCardUrl, setBackCardUrl] = useState("");
   const exp = PROFILE.experience[0];
+
+  // Compose crisp 512x720 lanyard back face using your real /bestryful-logo.png
+  useEffect(() => {
+    let active = true;
+    const logo = new Image();
+    logo.onload = () => {
+      if (!active) return;
+      const canvas = document.createElement("canvas");
+      canvas.width = 512;
+      canvas.height = 720;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      ctx.fillStyle = "#0B0D14";
+      ctx.fillRect(0, 0, 512, 720);
+
+      // Subtle glow behind logo
+      const glow = ctx.createRadialGradient(256, 280, 20, 256, 280, 170);
+      glow.addColorStop(0, "rgba(59, 130, 246, 0.25)");
+      glow.addColorStop(1, "rgba(11, 13, 20, 0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, 512, 720);
+
+      // Draw centered /bestryful-logo.png inside rounded clip
+      const size = 180;
+      const x = (512 - size) / 2;
+      const y = 185;
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(x, y, size, size, 36);
+      ctx.clip();
+      ctx.drawImage(logo, x, y, size, size);
+      ctx.restore();
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#F4F4F6";
+      ctx.font = "700 28px system-ui, sans-serif";
+      ctx.fillText("BESTRYFUL SOFT", 256, 430);
+
+      ctx.fillStyle = "#9499A6";
+      ctx.font = "500 13px monospace";
+      ctx.fillText("BUILD  •  INNOVATE  •  GROW", 256, 466);
+
+      ctx.fillStyle = "#3B82F6";
+      ctx.font = "500 13px monospace";
+      ctx.fillText("AMANAT AL ASIMAH · YEMEN", 256, 615);
+
+      setBackCardUrl(canvas.toDataURL("image/png"));
+    };
+    logo.src = "/bestryful-logo.png";
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleCopy = async () => {
     try {
@@ -116,7 +160,7 @@ export default function About() {
           <div className="relative h-[430px] w-full overflow-hidden rounded-3xl border border-black/10 bg-black/[0.02] sm:h-[490px] dark:border-white/10 dark:bg-white/[0.02]">
             <Lanyard
               frontImage="/images/myImage.png"
-              backImage={BESTRYFUL_BACK_CARD}
+              backImage={backCardUrl || "/bestryful-logo.png"}
               imageFit="cover"
               cardColor={theme === "dark" ? "#131724" : "#E6E4DC"}
               finish="holographic"

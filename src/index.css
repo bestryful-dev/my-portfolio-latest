@@ -89,6 +89,38 @@ html[dir="ltr"] .font-display-switch {
   }
 }
 
+/* Sleek modern scrollbars (replaces chunky default browser bars) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 153, 166, 0.35) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background-color: rgba(82, 86, 96, 0.35);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 153, 166, 0.28);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(59, 130, 246, 0.7);
+}
+
+.custom-scrollbar {
+  scrollbar-gutter: stable;
+}
+
 /* Accessible visible keyboard focus */
 :focus-visible {
   outline: 2px solid #3b82f6;
