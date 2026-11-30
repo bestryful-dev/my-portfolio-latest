@@ -1,0 +1,94 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Instrument Serif", "Cairo", "IBM Plex Sans Arabic", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-arabic: "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif;
+  --font-arabic-display: "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+html[dir="rtl"] body {
+  font-family: var(--font-arabic);
+}
+
+/* Prevent broken/stretched Arabic letter-spacing on headings and mono tags */
+html[dir="rtl"] * {
+  letter-spacing: 0 !important;
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+html[dir="rtl"] .font-serif-editorial {
+  font-family: var(--font-arabic-display);
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+html[dir="rtl"] .font-display-switch {
+  font-family: var(--font-arabic-display);
+  font-weight: 700;
+}
+
+html[dir="ltr"] .font-display-switch {
+  font-family: var(--font-serif);
+}
+
+/* Circular Theme Bubble Transition */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Smooth CSS Marquee that pauses cleanly on hover */
+@keyframes tech-marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.tech-marquee-track {
+  animation: tech-marquee-scroll 30s linear infinite;
+}
+
+.tech-marquee-wrap:hover .tech-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-marquee-track {
+    animation: none;
+  }
+}
+
+/* Accessible visible keyboard focus */
+:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 3px;
+}
