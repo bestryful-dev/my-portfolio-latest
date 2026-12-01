@@ -11,6 +11,7 @@ import {
   MapPin,
   PaperPlaneTilt,
   Scissors,
+  WhatsappLogo,
 } from "@phosphor-icons/react";
 import { useLanguage } from "../context/LanguageContext";
 import { useTheme } from "../context/ThemeContext";
@@ -35,6 +36,7 @@ export default function Contact() {
   const [selectedScopes, setSelectedScopes] = useState(["ecommerce"]);
   const [message, setMessage] = useState("");
   const [copied, setCopied] = useState(false);
+  const [waHint, setWaHint] = useState(false);
 
   const openWithConfetti = () => {
     setTicketTorn(true);
@@ -79,6 +81,30 @@ export default function Contact() {
       `Scope: ${scopeLabels || "General Inquiry"}\n\n${message.trim()}`
     );
     window.location.href = `mailto:${PROFILE.links.email}?subject=${subject}&body=${body}`;
+  };
+
+  const handleWhatsApp = () => {
+    if (!message.trim()) {
+      setWaHint(true);
+      document.getElementById("contact-message")?.focus();
+      return;
+    }
+    setWaHint(false);
+    const scopeLabels = SCOPES.filter((s) => selectedScopes.includes(s.id))
+      .map((s) => s.label.en)
+      .join(", ");
+
+    const lines = [
+      name ? `Name: ${name}` : null,
+      `Scope: ${scopeLabels || "General Inquiry"}`,
+      "",
+      message.trim(),
+    ]
+      .filter((line) => line !== null)
+      .join("\n");
+
+    const url = `https://wa.me/${PROFILE.links.whatsapp}?text=${encodeURIComponent(lines)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   const topItems = [
@@ -271,6 +297,16 @@ export default function Contact() {
                     <EnvelopeSimple size={15} />
                     <span>{t({ en: "Open Message Form", ar: "كتابة رسالة" })}</span>
                   </button>
+
+                  <a
+                    href={`https://wa.me/${PROFILE.links.whatsapp}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-4 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-500/20 dark:text-emerald-400"
+                  >
+                    <WhatsappLogo size={16} weight="fill" />
+                    <span dir="ltr">{PROFILE.links.whatsappDisplay}</span>
+                  </a>
                 </div>
               </motion.div>
             ) : (
@@ -314,7 +350,16 @@ export default function Contact() {
                           <span>Bestryful Soft</span>
                           <ArrowUpRight size={12} />
                         </a>
-                        
+
+                        <a
+                          href={`https://wa.me/${PROFILE.links.whatsapp}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-400"
+                        >
+                          <WhatsappLogo size={15} weight="fill" />
+                          <span dir="ltr">{PROFILE.links.whatsappDisplay}</span>
+                        </a>
                       </div>
                     </div>
                   </div>
@@ -384,22 +429,44 @@ export default function Contact() {
                       rows={4}
                       required
                       value={message}
-                      onChange={(e) => setMessage(e.target.value)}
+                      onChange={(e) => {
+                        setMessage(e.target.value);
+                        if (waHint) setWaHint(false);
+                      }}
                       placeholder={t({
                         en: "Share what you want to build, timeline, or goals...",
                         ar: "اكتب تفاصيل المشروع أو الأهداف المطلوبة...",
                       })}
                       className="mt-1.5 w-full rounded-xl border border-black/10 bg-black/[0.02] px-4 py-3 text-sm text-[#111215] focus:border-[#3B82F6] focus:outline-none dark:border-white/10 dark:bg-white/[0.03] dark:text-white"
                     />
+                    {waHint && (
+                      <p className="mt-1.5 text-xs text-amber-500">
+                        {t({
+                          en: "Enter your project details above before sending via WhatsApp.",
+                          ar: "يرجى كتابة تفاصيل المشروع أولاً قبل الإرسال عبر واتساب.",
+                        })}
+                      </p>
+                    )}
                   </div>
 
-                  <button
-                    type="submit"
-                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#111215] px-6 py-2.5 text-sm font-medium text-white transition-transform hover:scale-[1.01] sm:w-auto dark:bg-white dark:text-[#070709]"
-                  >
-                    <PaperPlaneTilt size={16} />
-                    <span>{t({ en: "Send Inquiry", ar: "إرسال الطلب" })}</span>
-                  </button>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <button
+                      type="submit"
+                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#111215] px-6 py-2.5 text-sm font-medium text-white transition-transform hover:scale-[1.01] sm:w-auto dark:bg-white dark:text-[#070709]"
+                    >
+                      <PaperPlaneTilt size={16} />
+                      <span>{t({ en: "Send via Email", ar: "إرسال عبر البريد" })}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleWhatsApp}
+                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-2.5 text-sm font-semibold text-[#070709] transition-transform hover:scale-[1.01] sm:w-auto"
+                    >
+                      <WhatsappLogo size={18} weight="fill" />
+                      <span>{t({ en: "Send via WhatsApp", ar: "إرسال عبر واتساب" })}</span>
+                    </button>
+                  </div>
                 </form>
               </motion.div>
             )}

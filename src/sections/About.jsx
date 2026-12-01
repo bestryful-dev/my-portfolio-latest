@@ -155,9 +155,9 @@ export default function About() {
           </div>
         </div>
 
-        {/* 3D WebGL Lanyard Badge (Drops down & swings on strap) */}
+        {/* 3D WebGL Lanyard Badge (borderless, floating seamlessly) */}
         <div className="lg:col-span-5">
-          <div className="relative h-[430px] w-full overflow-hidden rounded-3xl border border-black/10 bg-black/[0.02] sm:h-[490px] dark:border-white/10 dark:bg-white/[0.02]">
+          <div className="relative h-[430px] w-full overflow-hidden sm:h-[490px]">
             <Lanyard
               frontImage="/images/myImage.png"
               backImage={backCardUrl || "/bestryful-logo.png"}
@@ -170,9 +170,6 @@ export default function About() {
               strapLength={0.52}
               intro
             />
-            <span className="pointer-events-none absolute bottom-3 start-4 font-mono text-[10px] uppercase tracking-[0.18em] text-[#525660] dark:text-[#9499A6]">
-              {t({ en: "Drag or click badge to flip", ar: "اسحب البطاقة أو اضغط لقلبها" })}
-            </span>
           </div>
         </div>
       </div>

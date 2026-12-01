@@ -87,6 +87,8 @@ export const PROFILE = {
   links: {
     website: "https://bestryfulsoft.vercel.app",
     email: "bestryful.dev@gmail.com",
+    whatsapp: "967715172880",
+    whatsappDisplay: "+967715172880",
   },
 };
 
