@@ -19,9 +19,17 @@ body {
   overflow-x: clip;
 }
 
+html {
+  font-size: 16.5px;
+}
+
+html[dir="rtl"] {
+  font-size: 18px;
+}
+
 html[dir="rtl"] body {
   font-family: var(--font-arabic);
-  line-height: 1.65;
+  line-height: 1.7;
 }
 
 /* Prevent broken/stretched Arabic letter-spacing on headings and mono tags */

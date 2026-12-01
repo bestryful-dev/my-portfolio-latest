@@ -86,7 +86,7 @@ export default function TechStack({ onSelectSkill }) {
               {t({ en: "I build with", ar: "أبني بها" })}
             </span>
           </h2>
-          <p className="mt-2.5 max-w-xl text-sm text-[#525660] sm:text-base dark:text-[#9499A6]">
+          <p className="mt-2.5 max-w-xl text-base text-[#525660] sm:text-lg dark:text-[#9499A6]">
             {t({
               en: "Select any technology card to inspect verified projects and capabilities.",
               ar: "اختر أي تقنية لاستعراض المشاريع والخدمات المرتبطة بها.",

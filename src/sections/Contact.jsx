@@ -327,7 +327,7 @@ export default function Contact() {
                     <h3 className="font-serif-editorial mt-2 text-3xl text-[#111215] dark:text-white">
                       {t({ en: "Start a conversation.", ar: "ابدأ محادثة عمل." })}
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-[#525660] dark:text-[#9499A6]">
+                    <p className="mt-3 text-base leading-relaxed text-[#525660] dark:text-[#9499A6]">
                       {t({
                         en: "Available for custom stores, real-time Socket.IO platforms, instant-speed bilingual sites, domains, hosting, and video ads.",
                         ar: "متاح لتطوير المتاجر المخصصة، تطبيقات التفاعل اللحظي، المواقع السريعة، النطاقات والاستضافة، والفيديوهات الإعلانية.",

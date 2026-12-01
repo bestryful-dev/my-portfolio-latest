@@ -57,7 +57,7 @@ export default function Hero() {
           </h1>
 
           {/* Rotating Editorial Italic Subtitle */}
-          <div className="mt-3 flex min-h-[2.4rem] flex-wrap items-baseline gap-2 text-xl sm:text-2xl">
+          <div className="mt-3 flex min-h-[2.6rem] flex-wrap items-baseline gap-2 text-2xl sm:text-3xl">
             <span className="text-[#525660] dark:text-[#9499A6]">
               {t({ en: "Founder &", ar: "المؤسس —" })}
             </span>
@@ -75,7 +75,7 @@ export default function Hero() {
             </AnimatePresence>
           </div>
 
-          <p className="mt-6 max-w-xl text-sm leading-relaxed text-[#525660] sm:text-base dark:text-[#9499A6]">
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-[#525660] sm:text-lg dark:text-[#9499A6]">
             {t(PROFILE.heroSubline)}
           </p>
 

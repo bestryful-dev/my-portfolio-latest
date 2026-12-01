@@ -108,7 +108,7 @@ export default function About() {
             </span>
           </h2>
 
-          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[#525660] sm:text-base dark:text-[#9499A6]">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#525660] sm:text-lg dark:text-[#9499A6]">
             {t(PROFILE.bio)}
           </p>
 
@@ -202,7 +202,7 @@ export default function About() {
               {t(exp.location)} · {t(exp.type)}
             </p>
 
-            <ul className="mt-4 space-y-2 text-sm leading-relaxed text-[#525660] dark:text-[#9499A6]">
+            <ul className="mt-4 space-y-2.5 text-base leading-relaxed text-[#525660] dark:text-[#9499A6]">
               {(exp.highlights[lang] || exp.highlights.en).map((line) => (
                 <li key={line} className="flex gap-2.5">
                   <span aria-hidden="true" className="text-[#3B82F6]">

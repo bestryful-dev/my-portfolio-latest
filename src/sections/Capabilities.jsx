@@ -44,7 +44,7 @@ export default function Capabilities({ onSelectProject }) {
               {t({ en: "to life", ar: "إلى واقع رقمي" })}
             </span>
           </h2>
-          <p className="mt-2.5 max-w-xl text-sm text-[#525660] sm:text-base dark:text-[#9499A6]">
+          <p className="mt-2.5 max-w-xl text-base text-[#525660] sm:text-lg dark:text-[#9499A6]">
             {t({
               en: "Hover or select any discipline row to inspect deliverables and live project proof.",
               ar: "مرّر أو اضغط على أي مجال لاستعراض المخرجات والمشاريع التطبيقية المرتبطة به.",
@@ -108,7 +108,7 @@ export default function Capabilities({ onSelectProject }) {
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#3B82F6]">
                 {String(activeIndex + 1).padStart(2, "0")} · {t(activeItem.title)}
               </span>
-              <p className="mt-3 text-sm leading-relaxed text-[#525660] sm:text-base dark:text-[#9499A6]">
+              <p className="mt-3 text-base leading-relaxed text-[#525660] sm:text-lg dark:text-[#9499A6]">
                 {t(activeItem.description)}
               </p>
 

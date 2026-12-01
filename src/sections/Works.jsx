@@ -34,7 +34,7 @@ export default function Works({ onSelectProject }) {
               {t({ en: "case studies", ar: "ودراسات حالة" })}
             </span>
           </h2>
-          <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-[#525660] sm:text-base dark:text-[#9499A6]">
+          <p className="mt-2.5 max-w-xl text-base leading-relaxed text-[#525660] sm:text-lg dark:text-[#9499A6]">
             {t({
               en: "Select any build to inspect its challenge, engineering approach, and full technology stack.",
               ar: "اختر أي مشروع لاستعراض التحديات والحلول الهندسية والتقنيات المستخدمة.",
@@ -150,7 +150,7 @@ export default function Works({ onSelectProject }) {
                       {t(project.title)}
                     </h3>
 
-                    <p className="mt-2 text-sm leading-relaxed text-[#525660] dark:text-[#9499A6]">
+                    <p className="mt-2 text-base leading-relaxed text-[#525660] dark:text-[#9499A6]">
                       {t(project.summary)}
                     </p>
                   </div>
