@@ -37,7 +37,7 @@ export function ThemeProvider({ children }) {
         setTheme(next);
       });
     });
-
+//new
     transition.ready.then(() => {
       document.documentElement.animate(
         {
