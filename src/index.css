@@ -129,6 +129,18 @@ html[dir="ltr"] .font-display-switch {
   scrollbar-gutter: stable;
 }
 
+/* Mobile GPU optimization: skip expensive live backdrop-blur over WebGL canvases on phones */
+@media (max-width: 767px) {
+  .backdrop-blur-xl,
+  .backdrop-blur-md,
+  .backdrop-blur-sm,
+  .spotlight-card,
+  .profile-card__body {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
 /* Accessible visible keyboard focus */
 :focus-visible {
   outline: 2px solid #3b82f6;

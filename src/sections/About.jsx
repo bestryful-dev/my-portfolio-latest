@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import {
   Briefcase,
   Check,
@@ -11,15 +11,34 @@ import {
 import { useLanguage } from "../context/LanguageContext";
 import { useTheme } from "../context/ThemeContext";
 import { PROFILE } from "../data/portfolioData";
-import Lanyard from "../components/ui/Lanyard";
 import ScrollStack, { ScrollStackItem } from "../components/ui/ScrollStack";
+
+const Lanyard = lazy(() => import("../components/ui/Lanyard"));
 
 export default function About() {
   const { lang, t } = useLanguage();
   const { theme } = useTheme();
   const [copied, setCopied] = useState(false);
   const [backCardUrl, setBackCardUrl] = useState("");
+  const [showLanyard, setShowLanyard] = useState(false);
+  const lanyardHostRef = useRef(null);
   const exp = PROFILE.experience[0];
+
+  useEffect(() => {
+    const el = lanyardHostRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShowLanyard(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "700px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   // Compose crisp 512x720 lanyard back face using your real /bestryful-logo.png
   useEffect(() => {
@@ -155,21 +174,28 @@ export default function About() {
           </div>
         </div>
 
-        {/* 3D WebGL Lanyard Badge (borderless, floating seamlessly) */}
+        {/* 3D WebGL Lanyard Badge (lazy-loaded near viewport for fast boot) */}
         <div className="lg:col-span-5">
-          <div className="relative h-[430px] w-full overflow-hidden sm:h-[490px]">
-            <Lanyard
-              frontImage="/images/myImage.png"
-              backImage={backCardUrl || "/bestryful-logo.png"}
-              imageFit="cover"
-              cardColor={theme === "dark" ? "#131724" : "#E6E4DC"}
-              finish="holographic"
-              strapColor={theme === "dark" ? "#0E1118" : "#1E293B"}
-              metal="silver"
-              size={0.52}
-              strapLength={0.52}
-              intro
-            />
+          <div
+            ref={lanyardHostRef}
+            className="relative h-[400px] w-full overflow-hidden sm:h-[490px]"
+          >
+            {showLanyard && (
+              <Suspense fallback={<div className="h-full w-full" />}>
+                <Lanyard
+                  frontImage="/images/myImage.png"
+                  backImage={backCardUrl || "/bestryful-logo.png"}
+                  imageFit="cover"
+                  cardColor={theme === "dark" ? "#131724" : "#E6E4DC"}
+                  finish="holographic"
+                  strapColor={theme === "dark" ? "#0E1118" : "#1E293B"}
+                  metal="silver"
+                  size={0.52}
+                  strapLength={0.52}
+                  intro
+                />
+              </Suspense>
+            )}
           </div>
         </div>
       </div>

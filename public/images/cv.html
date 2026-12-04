@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mansoor Al-emad — CV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @page {
+        size: A4;
+        margin: 10mm 13mm;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+        color: #111827;
+        background: #f3f4f6;
+        line-height: 1.42;
+        font-size: 9.8pt;
+      }
+
+      .toolbar {
+        max-width: 210mm;
+        margin: 16px auto 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 14px;
+        background: #111215;
+        color: #f4f4f6;
+        border-radius: 10px;
+        font-size: 12px;
+      }
+
+      .toolbar button {
+        background: #2563eb;
+        color: #fff;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 999px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: inherit;
+      }
+
+      .page {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 14px auto 32px;
+        background: #ffffff;
+        padding: 11mm 13mm;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      }
+
+      a {
+        color: #1d4ed8;
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      /* Header */
+      .header {
+        border-bottom: 1.5px solid #e5e7eb;
+        padding-bottom: 10px;
+        margin-bottom: 11px;
+      }
+
+      .header-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 12px;
+      }
+
+      .name {
+        font-size: 21pt;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: #090b0e;
+        line-height: 1.08;
+      }
+
+      .headline {
+        font-size: 10pt;
+        font-weight: 600;
+        color: #2563eb;
+        margin-top: 3px;
+      }
+
+      .location-tag {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 8pt;
+        color: #4b5563;
+        white-space: nowrap;
+      }
+
+      .links-grid {
+        margin-top: 8px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px 16px;
+        padding: 7px 10px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        font-size: 8.6pt;
+      }
+
+      .link-item {
+        display: flex;
+        align-items: baseline;
+        gap: 5px;
+      }
+
+      .link-label {
+        font-weight: 700;
+        color: #111827;
+        white-space: nowrap;
+      }
+
+      /* Sections */
+      .section {
+        margin-bottom: 11px;
+      }
+
+      .section-title {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 8.2pt;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: #2563eb;
+        border-bottom: 1px solid #e5e7eb;
+        padding-bottom: 3px;
+        margin-bottom: 6px;
+      }
+
+      .summary {
+        font-size: 9.2pt;
+        color: #374151;
+      }
+
+      /* Experience & Education */
+      .row-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+      }
+
+      .role {
+        font-size: 10pt;
+        font-weight: 700;
+        color: #111827;
+      }
+
+      .meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 8pt;
+        color: #6b7280;
+        white-space: nowrap;
+      }
+
+      .org {
+        font-size: 9pt;
+        font-weight: 500;
+        color: #374151;
+        margin-top: 1px;
+      }
+
+      ul.bullets {
+        margin-top: 4px;
+        padding-left: 16px;
+      }
+
+      ul.bullets li {
+        font-size: 9pt;
+        color: #374151;
+        margin-bottom: 3px;
+      }
+
+      /* Projects Grid */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px 12px;
+      }
+
+      .project-card {
+        border: 1px solid #e5e7eb;
+        border-radius: 6px;
+        padding: 6.5px 9px;
+        background: #fafafa;
+      }
+
+      .project-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 6px;
+      }
+
+      .project-name {
+        font-size: 9pt;
+        font-weight: 700;
+        color: #111827;
+      }
+
+      .project-link {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 7.4pt;
+        color: #1d4ed8;
+        white-space: nowrap;
+      }
+
+      .project-desc {
+        font-size: 8.2pt;
+        color: #4b5563;
+        margin-top: 2px;
+      }
+
+      .project-stack {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 7.2pt;
+        color: #6b7280;
+        margin-top: 3.5px;
+      }
+
+      /* Skills */
+      .skills-grid {
+        display: grid;
+        gap: 3.5px;
+        font-size: 9pt;
+        color: #374151;
+      }
+
+      .skills-grid strong {
+        color: #111827;
+      }
+
+      @media print {
+        body {
+          background: #ffffff;
+        }
+        .toolbar {
+          display: none !important;
+        }
+        .page {
+          width: auto;
+          min-height: auto;
+          margin: 0;
+          padding: 0;
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <span>
+        Export tip: Destination = <strong>Save as PDF</strong> · Uncheck
+        <strong>Headers &amp; footers</strong> · Check
+        <strong>Background graphics</strong>
+      </span>
+      <button type="button" onclick="window.print()">Export Clickable PDF</button>
+    </div>
+
+    <main class="page">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-top">
+          <div>
+            <h1 class="name">Mansoor Al-emad</h1>
+            <p class="headline">
+              Founder &amp; CEO | Full-Stack Software Engineer — Bestryful Soft
+            </p>
+          </div>
+          <span class="location-tag">Amanat Al Asimah, Yemen</span>
+        </div>
+
+        <div class="links-grid">
+          <div class="link-item">
+            <span class="link-label">Portfolio:</span>
+            <a href="https://mansoor-bestryful.vercel.app" target="_blank">
+              mansoor-bestryful.vercel.app
+            </a>
+          </div>
+          <div class="link-item">
+            <span class="link-label">Official Website:</span>
+            <a href="https://bestryful.com" target="_blank">bestryful.com</a>
+          </div>
+          <div class="link-item">
+            <span class="link-label">Email:</span>
+            <a href="mailto:bestryful.dev@gmail.com">bestryful.dev@gmail.com</a>
+          </div>
+          <div class="link-item">
+            <span class="link-label">WhatsApp:</span>
+            <a href="https://wa.me/967715172880">+967 715 172 880</a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Summary -->
+      <section class="section">
+        <h2 class="section-title">Professional Summary</h2>
+        <p class="summary">
+          Full-Stack Software Engineer &amp; Founder of Bestryful Soft (<em>Best
+          in Quality, Beautiful in Design</em>), specialized in building custom
+          e-commerce stores with AI &amp; analytics integration, real-time MERN
+          &amp; Socket.IO social applications, and fast bilingual (Arabic/English)
+          platforms engineered for instant loading on Yemen's network conditions
+          and global markets—alongside domains, cloud hosting, brand logos, and
+          promotional video ads.
+        </p>
+      </section>
+
+      <!-- Experience -->
+      <section class="section">
+        <h2 class="section-title">Experience</h2>
+        <div class="row-head">
+          <span class="role">
+            Founder &amp; CEO | Full-Stack Software Engineer
+          </span>
+          <span class="meta">Nov 2026 – Present</span>
+        </div>
+        <p class="org">
+          <a href="https://bestryful.com" target="_blank">Bestryful Soft</a> ·
+          Part-time · Hybrid · Amanat Al Asimah, Yemen
+        </p>
+        <ul class="bullets">
+          <li>
+            <strong>Custom E-Commerce, AI &amp; Web Apps:</strong> Building
+            full-stack, maintainable platforms using Next.js, React, Node.js,
+            Express, PHP, SQL, MongoDB, Socket.IO, Cloudflare Analytics, and AI
+            integrations.
+          </li>
+          <li>
+            <strong>High-Speed Optimization:</strong> Engineering lightweight,
+            instant-loading bilingual websites (Arabic/English RTL &amp; LTR)
+            tuned for reliable speed on low-bandwidth mobile connections.
+          </li>
+          <li>
+            <strong>End-to-End Digital Launch:</strong> Delivering domain
+            registration, cloud hosting setup and management, brand logo design,
+            and promotional video ads.
+          </li>
+        </ul>
+      </section>
+
+      <!-- Selected Live Projects -->
+      <section class="section">
+        <h2 class="section-title">Selected Live Projects (Clickable Links)</h2>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-name">BlackBerry Store — AI E-Commerce</span>
+              <a
+                class="project-link"
+                href="https://www.blackberry-store.abrdns.com/"
+                target="_blank"
+              >
+                Visit ↗
+              </a>
+            </div>
+            <p class="project-desc">
+              Bilingual PWA electronics store featuring Cloudflare Analytics and
+              product-aware AI programmed to generate witty product humor &amp;
+              updates.
+            </p>
+            <p class="project-stack">
+              Next.js · React · Node.js · Cloudflare Analytics · AI
+            </p>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-name">Naba Social — Real-Time Social App</span>
+              <a
+                class="project-link"
+                href="https://naba-social.onrender.com/"
+                target="_blank"
+              >
+                Visit ↗
+              </a>
+            </div>
+            <p class="project-desc">
+              Full MERN bilingual social networking platform with real-time
+              Socket.IO feeds, notifications, bookmarks, and dark mode.
+            </p>
+            <p class="project-stack">
+              MongoDB · Express · React · Node.js · Socket.IO
+            </p>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-name">Ahmed Al-Emad — Executive Space</span>
+              <a
+                class="project-link"
+                href="https://ahmed-alemad.vercel.app"
+                target="_blank"
+              >
+                Visit ↗
+              </a>
+            </div>
+            <p class="project-desc">
+              Ultra-lightweight bilingual Dark/Light executive portfolio built
+              with zero framework overhead for a Chief Commercial Officer.
+            </p>
+            <p class="project-stack">
+              Pure PHP · HTML · CSS · JavaScript
+            </p>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-name">Abdulrazaaq Nasser — Advisory</span>
+              <a
+                class="project-link"
+                href="https://abdulrazaaq-nasser.vercel.app"
+                target="_blank"
+              >
+                Visit ↗
+              </a>
+            </div>
+            <p class="project-desc">
+              Editorial bilingual consulting and media portal for business
+              advisor &amp; economic content creator Al-Mustathmer Trend.
+            </p>
+            <p class="project-stack">React · Web Design · Software Design</p>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-name">Mohammed Saleh Lutfallah</span>
+              <a
+                class="project-link"
+                href="https://mohammed-lutfallah.vercel.app"
+                target="_blank"
+              >
+                Visit ↗
+              </a>
+            </div>
+            <p class="project-desc">
+              Bilingual portfolio uniting health insurance operations, medical
+              relations, and AI analytics with an international credentials view.
+            </p>
+            <p class="project-stack">React · Web Engineering · Light/Dark</p>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-name">Kahlan Al-Gabr — Global Trade</span>
+              <a
+                class="project-link"
+                href="https://kahlan-algabr.vercel.app"
+                target="_blank"
+              >
+                Visit ↗
+              </a>
+            </div>
+            <p class="project-desc">
+              Responsive bilingual portfolio focused on international business
+              management, trade, and global supply chain operations.
+            </p>
+            <p class="project-stack">React · Web Design · RTL/LTR</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section class="section">
+        <h2 class="section-title">Technical Skills &amp; Languages</h2>
+        <div class="skills-grid">
+          <p>
+            <strong>Core Development:</strong> Next.js, React, Node.js, Express,
+            PHP, JavaScript, HTML &amp; CSS, SQL, MongoDB, Socket.IO
+          </p>
+          <p>
+            <strong>AI, Analytics &amp; Launch:</strong> AI Integration,
+            Cloudflare Analytics, Software Infrastructure, Web Engineering,
+            Software Design, Web Design, Video Production
+          </p>
+          <p>
+            <strong>Languages:</strong> Arabic (Native), English (Professional)
+          </p>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section class="section" style="margin-bottom: 0">
+        <h2 class="section-title">Education</h2>
+        <div class="row-head">
+          <span class="role">Bachelor of Technology (B.Tech), Computer Science</span>
+          <span class="meta">Jun 2017 – Jul 2021</span>
+        </div>
+        <p class="org">Shendi University</p>
+      </section>
+    </main>
+  </body>
+</html>

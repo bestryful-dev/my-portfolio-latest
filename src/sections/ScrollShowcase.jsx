@@ -105,7 +105,8 @@ export default function ScrollShowcase() {
     const resize = () => {
       const parent = canvas.parentElement;
       if (!parent) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      const maxDpr = window.innerWidth < 768 ? 1 : 1.75;
+      const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
       canvas.width = Math.max(1, Math.round(parent.clientWidth * dpr));
       canvas.height = Math.max(1, Math.round(parent.clientHeight * dpr));
       drawFrame(reduceMotion ? LAST_INDEX : targetFrameRef.current);
@@ -164,14 +165,15 @@ export default function ScrollShowcase() {
       for (let i = 6; i < LAST_INDEX; i += 6) priority.push(i);
       await Promise.all(priority.map(loadSingle));
 
-      // Stream remaining frames in gentle batches of 6
+      // Stream remaining frames in gentle batches (3 on mobile, 6 on desktop)
+      const batchSize = window.innerWidth < 768 ? 3 : 6;
       const rest = [];
       for (let i = 1; i < LAST_INDEX; i++) {
         if (i % 6 !== 0) rest.push(i);
       }
-      for (let i = 0; i < rest.length; i += 6) {
+      for (let i = 0; i < rest.length; i += batchSize) {
         if (cancelled) break;
-        await Promise.all(rest.slice(i, i + 6).map(loadSingle));
+        await Promise.all(rest.slice(i, i + batchSize).map(loadSingle));
       }
     };
 

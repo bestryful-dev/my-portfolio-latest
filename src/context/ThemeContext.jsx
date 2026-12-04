@@ -32,6 +32,7 @@ export function ThemeProvider({ children }) {
     );
 
     const transition = document.startViewTransition(() => {
+      document.documentElement.classList.toggle("dark", next === "dark");
       flushSync(() => {
         setTheme(next);
       });

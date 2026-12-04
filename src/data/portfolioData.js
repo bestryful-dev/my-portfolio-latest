@@ -74,10 +74,15 @@ export const PROFILE = {
     { name: "Next.js", category: { en: "Full-Stack", ar: "متكامل" } },
     { name: "React", category: { en: "Frontend", ar: "واجهات أمامية" } },
     { name: "Node.js", category: { en: "Backend", ar: "خوادم" } },
+    { name: "Express", category: { en: "Backend", ar: "خوادم" } },
     { name: "PHP", category: { en: "Backend", ar: "خوادم" } },
+    { name: "JavaScript", category: { en: "Frontend", ar: "واجهات أمامية" } },
+    { name: "HTML & CSS", category: { en: "Frontend", ar: "واجهات أمامية" } },
     { name: "SQL", category: { en: "Database", ar: "قواعد بيانات" } },
     { name: "MongoDB", category: { en: "Database", ar: "قواعد بيانات" } },
     { name: "Socket.IO", category: { en: "Real-Time", ar: "تفاعل لحظي" } },
+    { name: "AI Integration", category: { en: "Full-Stack", ar: "ذكاء اصطناعي" } },
+    { name: "Cloudflare Analytics", category: { en: "Engineering", ar: "تحليلات وأداء" } },
     { name: "Software Infrastructure", category: { en: "Engineering", ar: "هندسة وبنية" } },
     { name: "Web Engineering", category: { en: "Engineering", ar: "هندسة الويب" } },
     { name: "Software Design", category: { en: "Architecture", ar: "تصميم برمجي" } },
@@ -85,10 +90,10 @@ export const PROFILE = {
     { name: "Video Production", category: { en: "Media", ar: "إنتاج مرئي" } },
   ],
   links: {
-    website: "https://bestryfulsoft.vercel.app",
+    website: "https://bestryful.com",
     email: "bestryful.dev@gmail.com",
     whatsapp: "967715172880",
-    whatsappDisplay: "+967715172880",
+    whatsappDisplay: "+967 715 172 880",
   },
 };
 
@@ -137,26 +142,26 @@ export const PROJECTS = [
     year: "2026",
     image: "/images/phone store.png",
     title: {
-      en: "BlackBerry Store — E-Commerce & PWA",
-      ar: "متجر بلاك بيري — تجارة إلكترونية وتطبيق ويب",
+      en: "BlackBerry Store — AI E-Commerce & PWA",
+      ar: "متجر بلاك بيري — تجارة إلكترونية مدعومة بالذكاء الاصطناعي",
     },
     category: {
-      en: "Custom E-Commerce",
-      ar: "متجر إلكتروني مخصص",
+      en: "AI E-Commerce & Analytics",
+      ar: "متجر ذكي وتطبيق ويب (PWA)",
     },
     summary: {
-      en: "Bilingual (AR/EN) & Dark/Light electronics and mobile storefront in Sana'a with installable PWA app support and live assistant widget.",
-      ar: "متجر إلكتروني متكامل للهواتف واللوحيات والمودمات في صنعاء يدعم اللغتين والوضع الليلي والتثبيت كتطبيق جوال (PWA).",
+      en: "Full-stack Next.js, React & Node.js electronics store in Sana'a featuring Cloudflare Analytics and a catalog-aware AI assistant programmed to generate witty product humor & updates.",
+      ar: "متجر إلكتروني متكامل بـ Next.js و React و Node.js في صنعاء مع تحليلات Cloudflare وذكاء اصطناعي يفهم المنتجات ويحدّثها بروح فكاهية ذكية.",
     },
     challenge: {
-      en: "Electronics buyers in Yemen need instant catalog browsing on mobile networks alongside direct branch location and live ordering.",
-      ar: "يحتاج العملاء في اليمن إلى تصفح سريع للمنتجات على شبكات الجوال مع إمكانية الطلب المباشر والتواصل الفوري.",
+      en: "Making electronics shopping fast on Yemeni mobile networks while keeping product updates lively, memorable, and measurable.",
+      ar: "تقديم تجربة تسوق سريعة على شبكات الجوال مع تحديثات منتجات متجددة وطابع تفاعلي مرح يجذب العملاء.",
     },
     solution: {
-      en: "Engineered a fast bilingual storefront with PWA mobile installation, dark/light themes, product filtering, and streamlined order flows.",
-      ar: "تطوير متجر فائق السرعة ثنائي اللغة مع دعم تثبيت التطبيق (PWA)، نظام ثيمات، وتجربة طلب سلسة.",
+      en: "Built with Next.js, React, and Node.js alongside Cloudflare Analytics and AI integration that understands inventory and writes humorous, engaging product updates automatically.",
+      ar: "بناء المتجر بـ Next.js و React و Node.js مع ربط Cloudflare Analytics ودمج ذكاء اصطناعي يفهم المنتجات ويضيف تحديثات ونكات ذكية تلقائياً.",
     },
-    stack: ["Next.js", "React", "Node.js", "SQL", "Web Engineering", "Web Design"],
+    stack: ["Next.js", "React", "Node.js", "Cloudflare Analytics", "AI Integration", "Web Engineering"],
     links: {
       live: "https://www.blackberry-store.abrdns.com/",
     },
@@ -170,22 +175,22 @@ export const PROJECTS = [
       ar: "منصة نبا سوشيل للتواصل الاجتماعي",
     },
     category: {
-      en: "Real-Time MERN & Socket.IO",
-      ar: "منصة تواصل لحظي (MERN)",
+      en: "MERN Stack & Real-Time",
+      ar: "منصة تواصل اجتماعي (MERN)",
     },
     summary: {
-      en: "Modern Arabic/English social feed platform with real-time interaction, notifications, bookmarks, profiles, and dark mode.",
-      ar: "منصة تواصل اجتماعي عربية وإنجليزية تدعم التفاعل اللحظي، الإشعارات، المحفوظات، والوضع الليلي.",
+      en: "Full MERN (MongoDB, Express, React, Node.js) Arabic/English social platform with real-time Socket.IO interaction, notifications, bookmarks, and dark mode.",
+      ar: "منصة تواصل اجتماعي متكاملة بتقنية MERN (MongoDB, Express, React, Node.js) تدعم التفاعل اللحظي والإشعارات والمحفوظات والوضع الليلي.",
     },
     challenge: {
       en: "Delivering smooth real-time feed updates, instant notifications, and bilingual RTL/LTR switching in one unified interface.",
       ar: "تقديم تحديثات فورية للمنشورات والإشعارات مع دعم سلس للغتين العربية والإنجليزية في واجهة واحدة.",
     },
     solution: {
-      en: "Built on React, Node.js, MongoDB, and Socket.IO with clean profile timelines, bookmarking, and low-latency state sync.",
-      ar: "بناء المنصة باستخدام React و Node.js و MongoDB و Socket.IO لضمان استجابة لحظية وتجربة استخدام سريعة.",
+      en: "Engineered a complete MERN Stack architecture with Socket.IO event synchronization, clean profile timelines, and fast low-latency state updates.",
+      ar: "هندسة المنصة بالكامل عبر MERN Stack مع مزامنة لحظية عبر Socket.IO وتجربة تصفح سريعة.",
     },
-    stack: ["React", "Node.js", "MongoDB", "Socket.IO", "Software Design", "Web Engineering"],
+    stack: ["MongoDB", "Express", "React", "Node.js", "Socket.IO", "Software Design"],
     links: {
       live: "https://naba-social.onrender.com/",
     },
@@ -200,22 +205,22 @@ export const PROJECTS = [
       ar: "أحمد العماد — المساحة التنفيذية",
     },
     category: {
-      en: "Executive Portfolio",
-      ar: "بورتفوليو تنفيذي",
+      en: "Pure PHP & Vanilla Web",
+      ar: "موقع تنفيذي (Pure PHP & JS)",
     },
     summary: {
-      en: "Bilingual (EN/AR) Dark & Light executive portfolio for a Chief Commercial Officer with 25+ years in telecom leadership.",
-      ar: "بورتفوليو تنفيذي ثنائي اللغة مع وضع ليلي ونهاري لقيادي في قطاع الاتصالات بخبرة تتجاوز 25 عاماً.",
+      en: "Zero-bloat bilingual (EN/AR) Dark & Light executive portfolio crafted in pure PHP, HTML, CSS, and JavaScript for a Chief Commercial Officer (25+ years in telecom).",
+      ar: "بورتفوليو تنفيذي ثنائي اللغة فائق الخفة مبني بالكامل بـ PHP و HTML و CSS و JavaScript لقيادي في الاتصالات بخبرة تتجاوز 25 عاماً.",
     },
     challenge: {
-      en: "Presenting 25+ years of executive telecom strategy, competencies, and downloadable CV in a fast, authoritative layout.",
-      ar: "عرض مسيرة قيادية تتجاوز 25 عاماً في قطاع الاتصالات مع السيرة الذاتية والكفاءات بتصميم تنفيذي سريع.",
+      en: "Presenting 25+ years of executive telecom strategy, competencies, and downloadable CV with minimal bundle weight.",
+      ar: "عرض مسيرة قيادية تتجاوز 25 عاماً في قطاع الاتصالات مع السيرة الذاتية بأعلى سرعة وأقل حجم ملفات.",
     },
     solution: {
-      en: "Crafted a dark-navy bilingual interface with animated role highlights, light/dark toggle, and direct CV download.",
-      ar: "تصميم واجهة احترافية ثنائية اللغة مع تبديل المظهر وتحميل مباشر للسيرة الذاتية التنفيذية.",
+      en: "Hand-crafted in pure PHP, semantic HTML, CSS, and vanilla JavaScript featuring animated role typing, theme toggle, and direct CV download.",
+      ar: "تطوير الموقع يدوياً بـ PHP و HTML و CSS و JavaScript مع تبديل المظهر وتحميل مباشر للسيرة الذاتية.",
     },
-    stack: ["React", "Next.js", "Web Design", "Web Engineering"],
+    stack: ["PHP", "HTML & CSS", "JavaScript", "Web Design", "Web Engineering"],
     links: {
       live: "https://ahmed-alemad.vercel.app",
     },
@@ -333,7 +338,7 @@ export const PROJECTS = [
     },
     stack: ["React", "Next.js", "PHP", "Software Infrastructure", "Video Production"],
     links: {
-      live: "https://bestryfulsoft.vercel.app",
+      live: "https://bestryful.com",
     },
   },
   {
