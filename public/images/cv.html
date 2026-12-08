@@ -3,11 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mansoor Al-emad — CV</title>
+    <title>Mansoor Al-emad — CV (EN &amp; AR)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -20,6 +20,10 @@
         box-sizing: border-box;
         margin: 0;
         padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
       }
 
       body {
@@ -44,7 +48,15 @@
         font-size: 12px;
       }
 
-      .toolbar button {
+      .toolbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .toolbar button,
+      .toolbar a.jump-btn {
         background: #2563eb;
         color: #fff;
         border: none;
@@ -53,12 +65,26 @@
         font-weight: 600;
         cursor: pointer;
         font-family: inherit;
+        font-size: 12px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .toolbar a.jump-btn {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+      }
+
+      .toolbar a.jump-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+        text-decoration: none;
       }
 
       .page {
         width: 210mm;
         min-height: 297mm;
-        margin: 14px auto 32px;
+        margin: 14px auto 24px;
         background: #ffffff;
         padding: 11mm 13mm;
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
@@ -254,6 +280,51 @@
         color: #111827;
       }
 
+      /* Page 2 Arabic RTL Scoped Styles */
+      .page-ar {
+        font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+        line-height: 1.45;
+        font-size: 9.1pt;
+      }
+
+      .page-ar .name {
+        letter-spacing: 0;
+        font-size: 20pt;
+        line-height: 1.15;
+      }
+
+      .page-ar .location-tag,
+      .page-ar .meta,
+      .page-ar .project-link,
+      .page-ar .section-title {
+        font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+        letter-spacing: 0;
+      }
+
+      .page-ar .section {
+        margin-bottom: 9.5px;
+      }
+
+      .page-ar .section-title {
+        font-size: 8.8pt;
+        font-weight: 700;
+        text-transform: none;
+      }
+
+      .page-ar ul.bullets {
+        padding-left: 0;
+        padding-right: 16px;
+      }
+
+      .page-ar .project-link {
+        font-size: 8pt;
+        font-weight: 600;
+      }
+
+      .page-ar .project-stack {
+        text-align: right;
+      }
+
       @media print {
         body {
           background: #ffffff;
@@ -268,6 +339,10 @@
           padding: 0;
           box-shadow: none;
         }
+        .page-break {
+          break-before: page;
+          page-break-before: always;
+        }
       }
     </style>
   </head>
@@ -276,12 +351,19 @@
       <span>
         Export tip: Destination = <strong>Save as PDF</strong> · Uncheck
         <strong>Headers &amp; footers</strong> · Check
-        <strong>Background graphics</strong>
+        <strong>Background graphics</strong> (2 Pages: EN + AR)
       </span>
-      <button type="button" onclick="window.print()">Export Clickable PDF</button>
+      <div class="toolbar-actions">
+        <a href="#cv-en" class="jump-btn">Page 1 · EN</a>
+        <a href="#cv-ar" class="jump-btn">Page 2 · عربي</a>
+        <button type="button" onclick="window.print()">Export 2-Page PDF</button>
+      </div>
     </div>
 
-    <main class="page">
+    <!-- ===================================================================
+         PAGE 1: ENGLISH CV (LTR)
+    ==================================================================== -->
+    <main id="cv-en" class="page" lang="en" dir="ltr">
       <!-- Header -->
       <header class="header">
         <div class="header-top">
@@ -424,7 +506,7 @@
               with zero framework overhead for a Chief Commercial Officer.
             </p>
             <p class="project-stack">
-              HTML · CSS · JavaScript
+             · HTML · CSS · JavaScript
             </p>
           </article>
 
@@ -511,6 +593,240 @@
           <span class="meta">Jun 2017 – Jul 2021</span>
         </div>
         <p class="org">Shendi University</p>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         PAGE 2: ARABIC CV (RTL)
+    ==================================================================== -->
+    <main id="cv-ar" class="page page-ar page-break" lang="ar" dir="rtl">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-top">
+          <div>
+            <h1 class="name">منصور العماد</h1>
+            <p class="headline">
+              المؤسس والمدير التنفيذي | مهندس برمجيات متكامل (Full-Stack) — Bestryful Soft
+            </p>
+          </div>
+          <span class="location-tag">أمانة العاصمة، صنعاء — اليمن</span>
+        </div>
+
+        <div class="links-grid">
+          <div class="link-item">
+            <span class="link-label">المعرض الشخصي:</span>
+            <a href="https://mansoor-bestryful.vercel.app" target="_blank" dir="ltr">
+              mansoor-bestryful.vercel.app
+            </a>
+          </div>
+          <div class="link-item">
+            <span class="link-label">الموقع الرسمي:</span>
+            <a href="https://bestryful.com" target="_blank" dir="ltr">bestryful.com</a>
+          </div>
+          <div class="link-item">
+            <span class="link-label">البريد الإلكتروني:</span>
+            <a href="mailto:bestryful.dev@gmail.com" dir="ltr">bestryful.dev@gmail.com</a>
+          </div>
+          <div class="link-item">
+            <span class="link-label">واتساب:</span>
+            <a href="https://wa.me/967715172880" dir="ltr">+967 715 172 880</a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Summary -->
+      <section class="section">
+        <h2 class="section-title">الملخص المهني</h2>
+        <p class="summary">
+          مهندس برمجيات متكامل (Full-Stack) ومؤسس شركة Bestryful Soft (<em>الأفضل
+          جودةً والأجمل تصميماً</em>)، متخصص في بناء المتاجر الإلكترونية المخصصة
+          المدعومة بالذكاء الاصطناعي والتحليلات، وتطبيقات التواصل اللحظية عبر MERN
+          و Socket.IO، والمنصات ثنائية اللغة (عربي/إنجليزي) فائقة السرعة المهيأة
+          لظروف الإنترنت في اليمن والأسواق العالمية—إلى جانب حجز النطاقات، الاستضافة
+          السحابية، تصميم الشعارات، وإنتاج الفيديوهات الإعلانية.
+        </p>
+      </section>
+
+      <!-- Experience -->
+      <section class="section">
+        <h2 class="section-title">الخبرة المهنية</h2>
+        <div class="row-head">
+          <span class="role">
+            المؤسس والمدير التنفيذي | مهندس برمجيات متكامل (Full-Stack)
+          </span>
+          <span class="meta">نوفمبر 2026 – حتى الآن</span>
+        </div>
+        <p class="org">
+          <a href="https://bestryful.com" target="_blank">Bestryful Soft</a> ·
+          دوام جزئي · هجين · أمانة العاصمة، اليمن
+        </p>
+        <ul class="bullets">
+          <li>
+            <strong>المتاجر الإلكترونية، الذكاء الاصطناعي وتطبيقات الويب:</strong> بناء
+            منصات برمجية متكاملة وقابلة للتوسع باستخدام Next.js و React و Node.js
+            و Express و PHP و SQL و MongoDB و Socket.IO وتحليلات Cloudflare وتكاملات
+            الذكاء الاصطناعي.
+          </li>
+          <li>
+            <strong>التحسين الفائق للسرعة:</strong> هندسة مواقع ثنائية اللغة
+            (عربي/إنجليزي RTL و LTR) خفيفة وفورية الفتح ومضبوطة للعمل بسلاسة على
+            شبكات الجوال محدودة السرعة.
+          </li>
+          <li>
+            <strong>حلول الإطلاق الرقمي المتكاملة:</strong> تسليم النطاقات الرسمية،
+            إعداد وإدارة الاستضافة السحابية، تصميم الشعارات التجارية، وإنتاج
+            الفيديوهات الإعلانية.
+          </li>
+        </ul>
+      </section>
+
+      <!-- Selected Live Projects -->
+      <section class="section">
+        <h2 class="section-title">مشاريع حية مختارة (روابط قابلة للنقر)</h2>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-name">متجر بلاك بيري — متجر ذكي AI</span>
+              <a
+                class="project-link"
+                href="https://www.blackberry-store.abrdns.com/"
+                target="_blank"
+              >
+                زيارة ↗
+              </a>
+            </div>
+            <p class="project-desc">
+              متجر إلكترونيات ثنائي اللغة يدعم التثبيت كتطبيق PWA مع تحليلات
+              Cloudflare ومساعد ذكاء اصطناعي مبرمج على منتجات المتجر بأسلوب تفاعلي.
+            </p>
+            <p class="project-stack" dir="ltr">
+              Next.js · React · Node.js · Cloudflare Analytics · AI
+            </p>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-name">نبا سوشيل — تطبيق تواصل لحظي</span>
+              <a
+                class="project-link"
+                href="https://naba-social.onrender.com/"
+                target="_blank"
+              >
+                زيارة ↗
+              </a>
+            </div>
+            <p class="project-desc">
+              منصة تواصل اجتماعي متكاملة بـ MERN ثنائية اللغة مع تحديثات فورية عبر
+              Socket.IO وإشعارات لحظية وحفظ المنشورات والوضع الليلي.
+            </p>
+            <p class="project-stack" dir="ltr">
+              MongoDB · Express · React · Node.js · Socket.IO
+            </p>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-name">أحمد العماد — المساحة التنفيذية</span>
+              <a
+                class="project-link"
+                href="https://ahmed-alemad.vercel.app"
+                target="_blank"
+              >
+                زيارة ↗
+              </a>
+            </div>
+            <p class="project-desc">
+              بورتفوليو تنفيذي ثنائي اللغة (ليلي/نهاري) فائق الخفة مبني بدون إطارات
+              عمل ثقيلة لمدير تجاري تنفيذي.
+            </p>
+            <p class="project-stack" dir="ltr">
+             · HTML · CSS · JavaScript
+            </p>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-name">عبدالرزاق ناصر — استشارات وإعلام</span>
+              <a
+                class="project-link"
+                href="https://abdulrazaaq-nasser.vercel.app"
+                target="_blank"
+              >
+                زيارة ↗
+              </a>
+            </div>
+            <p class="project-desc">
+              بوابة استشارية وإعلامية ثنائية اللغة لمستشار إدارة الأعمال وصانع المحتوى
+              الاقتصادي «المستثمر ترند».
+            </p>
+            <p class="project-stack" dir="ltr">React · Web Design · Software Design</p>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-name">محمد صالح لطف الله</span>
+              <a
+                class="project-link"
+                href="https://mohammed-lutfallah.vercel.app"
+                target="_blank"
+              >
+                زيارة ↗
+              </a>
+            </div>
+            <p class="project-desc">
+              بورتفوليو ثنائي اللغة يجمع بين عمليات التأمين الصحي والعلاقات الطبية
+              وتحليلات الذكاء الاصطناعي مع استعراض الاعتمادات الدولية.
+            </p>
+            <p class="project-stack" dir="ltr">React · Web Engineering · Light/Dark</p>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-name">كهلان الجبر — التجارة الدولية</span>
+              <a
+                class="project-link"
+                href="https://kahlan-algabr.vercel.app"
+                target="_blank"
+              >
+                زيارة ↗
+              </a>
+            </div>
+            <p class="project-desc">
+              بورتفوليو متجاوب ثنائي اللغة يركز على إدارة الأعمال الدولية والتجارة
+              وسلاسل الإمداد العالمية.
+            </p>
+            <p class="project-stack" dir="ltr">React · Web Design · RTL/LTR</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section class="section">
+        <h2 class="section-title">المهارات التقنية واللغات</h2>
+        <div class="skills-grid">
+          <p>
+            <strong>التطوير الأساسي:</strong> Next.js، React، Node.js، Express،
+            PHP، JavaScript، HTML &amp; CSS، SQL، MongoDB، Socket.IO
+          </p>
+          <p>
+            <strong>الذكاء الاصطناعي والتحليلات والإطلاق:</strong> تكامل الذكاء
+            الاصطناعي، تحليلات Cloudflare، البنية التحتية البرمجية، هندسة الويب،
+            تصميم البرمجيات، تصميم الويب، إنتاج الفيديو
+          </p>
+          <p>
+            <strong>اللغات:</strong> العربية (اللغة الأم)، الإنجليزية (إجادة مهنية)
+          </p>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section class="section" style="margin-bottom: 0">
+        <h2 class="section-title">التعليم</h2>
+        <div class="row-head">
+          <span class="role">بكالوريوس التقنية (B.Tech) في علوم الحاسوب</span>
+          <span class="meta">يونيو 2017 – يوليو 2021</span>
+        </div>
+        <p class="org">جامعة شندي (Shendi University)</p>
       </section>
     </main>
   </body>
