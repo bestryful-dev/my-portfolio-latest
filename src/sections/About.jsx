@@ -1,8 +1,11 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import {
+  ArrowUpRight,
   Briefcase,
   Check,
   Copy,
+  DownloadSimple,
+  FilePdf,
   Globe,
   GraduationCap,
   MapPin,
@@ -257,6 +260,51 @@ export default function About() {
             </p>
           </ScrollStackItem>
         </ScrollStack>
+      </div>
+
+      {/* Curriculum Vitae (PDF) — directly above Contact */}
+      <div className="mt-8 flex flex-col justify-between gap-6 rounded-3xl border border-black/10 bg-white/85 p-6 shadow-sm sm:flex-row sm:items-center sm:p-8 dark:border-white/10 dark:bg-[#0F1014]/85">
+        <div className="flex items-start gap-4">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#3B82F6]/30 bg-[#3B82F6]/10 text-[#3B82F6]">
+            <FilePdf size={24} weight="duotone" />
+          </span>
+
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#3B82F6]">
+              {t({ en: "Curriculum Vitae · PDF", ar: "السيرة الذاتية · PDF" })}
+            </p>
+            <h3 className="font-serif-editorial mt-1 text-2xl text-[#111215] sm:text-3xl dark:text-white">
+              {t({ en: "Download or preview my full CV", ar: "استعرض أو حمّل السيرة الذاتية الكاملة" })}
+            </h3>
+            <p className="mt-1.5 text-base leading-relaxed text-[#525660] dark:text-[#9499A6]">
+              {t({
+                en: "Complete engineering experience, education, and clickable live project links.",
+                ar: "ملخص الخبرات الهندسية، التعليم الجامعي، وروابط المشاريع المباشرة في ملف واحد.",
+              })}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3 sm:shrink-0">
+          <a
+            href="/images/cv.pdf"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-black/15 bg-white px-5 py-2.5 text-xs font-medium text-[#111215] transition-colors hover:border-[#3B82F6] dark:border-white/15 dark:bg-white/5 dark:text-[#F4F4F6]"
+          >
+            <span>{t({ en: "Preview PDF", ar: "معاينة السيرة" })}</span>
+            <ArrowUpRight size={15} />
+          </a>
+
+          <a
+            href="/images/cv.pdf"
+            download="Mansoor-Al-emad-CV.pdf"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#3B82F6] px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#2563EB]"
+          >
+            <DownloadSimple size={16} weight="bold" />
+            <span>{t({ en: "Download CV", ar: "تحميل PDF" })}</span>
+          </a>
+        </div>
       </div>
     </section>
   );
